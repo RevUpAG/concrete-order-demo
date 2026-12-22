@@ -3,124 +3,87 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Your Name Concrete: concrete delivery in North Jersey</title>
-<meta name="description" content="Work out how much concrete you need and text dispatch the whole order.">
+<title>More concrete orders from North Jersey</title>
+<meta name="description" content="Show up on Google Maps, Google and ChatGPT in every town your trucks can reach.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#b4b7b1">
 <link rel="alternate" hreflang="es" href="es/">
-<meta property="og:title" content="Know your yards. Text your order."><meta property="og:description" content="Work out how much concrete you need and text dispatch the whole order."><meta property="og:type" content="website"><meta property="og:image" content="https://revupag.github.io/concrete-order-demo/img/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="Get the orders your competition gets today."><meta property="og:description" content="Show up on Google Maps, Google and ChatGPT in every town your trucks can reach."><meta property="og:type" content="website"><meta property="og:image" content="https://revupag.github.io/concrete-order-demo/img/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/icon.png">
 <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=3709ab40">
+<link rel="stylesheet" href="style.css?v=1cab04c3">
 <style>:root{--chalk:#1d4ed0;--chalk2:#1739a0}</style>
 </head>
-<body>
-<a class="skip" href="#plan">Skip to the order planner</a>
-<!--note--><div class="bar"><p>Website concept by Rev Up Agency Group. Names and numbers are placeholders.</p><button type="button" id="notes" aria-pressed="false">Hide notes</button></div><!--/note-->
-
+<body class="pitch">
+<a class="skip" href="#search">Skip to the plan</a>
 <header class="hero" id="top">
   <canvas id="slab" aria-hidden="true"></canvas>
-  <div class="top">
-    <a class="brand" href="#top">Your Name Concrete</a>
-    <a class="lang" href="es/" hreflang="es" lang="es">Español</a>
-    <a class="tcall" href="tel:+12015550142" aria-label="Call 201-555-0142"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.2.4 2.4.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.6.1.3 0 .7-.2 1z"/></svg><span>201-555-0142</span></a>
-  </div>
+  <div class="top"><a class="brand" href="#top">Rev Up Agency Group</a><a class="lang" href="es/" hreflang="es" lang="es">Español</a></div>
   <div class="lead">
-    <div class="say">
-      <h1>Know your yards. Text your order.</h1>
-      <p>Concrete delivered across North Jersey. Put in your sizes and dispatch gets the whole order in one text.</p>
-      <div class="acts"><a class="btn" href="#plan">Work out my yards</a><a class="btn line" href="tel:+12015550142"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.2.4 2.4.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.6.1.3 0 .7-.2 1z"/></svg>Call to order</a></div>
-    </div>
-    <div class="stamp" id="stamp"><!--note--><p class="note n1">your name goes here</p><!--/note--></div>
+    <div class="say"><h1>Get the orders your competition gets today.</h1><p>People who need concrete search on Google and ask ChatGPT. We work to put your name in front of them, in every town your trucks can reach.</p><div class="acts"><a class="btn" href="#search">See how</a></div></div>
+    <div class="stamp" id="stamp"><p class="note n1">your name goes here</p></div>
   </div>
 </header>
 
 <main>
-<section class="jobs" aria-labelledby="h-jobs">
-  <div class="wrap"><h2 id="h-jobs">What are you pouring?</h2><p>All drawn to the same scale. Tap one to start with it.</p></div>
-  <div class="strip" id="strip"><div class="track" id="track"></div></div>
-</section>
-
-<section class="plan" id="plan" aria-labelledby="h-plan">
+<section class="find" id="search" aria-labelledby="h-find">
   <div class="wrap">
-    <div class="ph"><h2 id="h-plan">Plan your pour</h2><!--note--><p class="note n2">your customer does the math, not you</p><!--/note--></div>
-    <form id="form" novalidate>
-      <div class="sheet">
-        <svg id="draw" viewBox="0 0 400 270" role="img" aria-label="Drawing of your pour, seen from above"></svg>
-        <p class="sq" id="sq"></p>
-        <p class="out"><b id="num">0</b><span><i id="unit"></i><i id="load"></i></span></p>
-      </div>
-      <div class="ctl">
-        <fieldset><legend>Shape</legend>
-          <div class="seg">
-            <label><input type="radio" name="kind" value="slab" checked><span>Slab</span></label><label><input type="radio" name="kind" value="foot"><span>Footing</span></label><label><input type="radio" name="kind" value="col"><span>Round columns</span></label><label><input type="radio" name="kind" value="yd"><span>I know my yards</span></label>
-          </div>
-          <div class="dims" data-for="slab">
-            <label><span>Length</span><input id="s0" inputmode="decimal" value="16" autocomplete="off"><i>ft</i></label><label><span>Width</span><input id="s1" inputmode="decimal" value="12" autocomplete="off"><i>ft</i></label><label><span>Thickness</span><input id="s2" inputmode="decimal" value="4" autocomplete="off"><i>in</i></label>
-          </div>
-          <div class="dims" data-for="foot" hidden>
-            <label><span>Length</span><input id="f0" inputmode="decimal" value="60" autocomplete="off"><i>ft</i></label><label><span>Width</span><input id="f1" inputmode="decimal" value="16" autocomplete="off"><i>in</i></label><label><span>Depth</span><input id="f2" inputmode="decimal" value="10" autocomplete="off"><i>in</i></label>
-          </div>
-          <div class="dims" data-for="col" hidden>
-            <label><span>Across</span><input id="c0" inputmode="decimal" value="12" autocomplete="off"><i>in</i></label><label><span>Height</span><input id="c1" inputmode="decimal" value="4" autocomplete="off"><i>ft</i></label><label><span>How many</span><input id="c2" inputmode="numeric" value="8" autocomplete="off"></label>
-          </div>
-          <div class="dims one" data-for="yd" hidden>
-            <div class="stepper"><button type="button" data-q="-1" aria-label="A quarter yard less">−</button><input id="y0" inputmode="decimal" value="8" autocomplete="off" aria-label="Cubic yards"><button type="button" data-q="1" aria-label="A quarter yard more">+</button></div>
-          </div>
-          <label class="tick" id="x-row"><input type="checkbox" id="extra" checked><span>Add 10% for spills and uneven ground</span></label>
-        </fieldset>
-        <fieldset><legend>Can the truck reach the spot?</legend>
-          <div class="seg three">
-            <label><input type="radio" name="reach" value="yes" checked><span>Yes, it can back up to it</span></label><label><input type="radio" name="reach" value="no"><span>No, it needs to be moved</span></label><label><input type="radio" name="reach" value="unsure"><span>Not sure</span></label>
-          </div>
-        </fieldset>
-        <fieldset><legend>Where and when <small>optional</small></legend>
-          <div class="who"><label><span>Town</span><input id="town" autocomplete="address-level2"></label><label><span>Day</span><input id="day" type="date"></label><label><span>Your name</span><input id="who" autocomplete="given-name"></label></div>
-        </fieldset>
-      </div>
-      <div class="send" id="send">
-        <h3>Your text to dispatch</h3>
-        <p class="bubble" id="msg"></p>
-        <p class="hint">You can edit it before you send it.</p>
-        <!--note--><p class="note n3">this lands on your phone, ready to confirm</p><!--/note-->
-        <div class="acts"><a class="btn" id="text" href="sms:+12015550142"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-5 4v-4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/></svg>Text my order</a><a class="btn line" href="tel:+12015550142"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.2.4 2.4.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.6.1.3 0 .7-.2 1z"/></svg>Call to order</a></div>
-        <p class="hint">Dispatch confirms the price and the time with you.</p>
-        <p class="hint desk">On a computer? Copy it and send it from your phone. <button type="button" id="copy">Copy the text</button></p>
-      </div>
-    </form>
-  </div>
-</section>
-
-<section class="ready" aria-labelledby="h-ready">
-  <div class="wrap">
-    <h2 id="h-ready">Before the truck gets there</h2>
-    <div class="list" id="list">
-      <label><input type="checkbox"><span>The forms are set and braced</span></label><label><input type="checkbox"><span>The ground is packed and level</span></label><label><input type="checkbox"><span>The truck has a clear way in</span></label><label><input type="checkbox"><span>Someone is there to spread it</span></label><label><input type="checkbox"><span>The permit is in hand, if your town asks for one</span></label>
+    <div class="ft"><h2 id="h-find">Someone needs concrete right now.</h2><p>They call the first name they find. Pick where they look.</p>
+      <div class="seg three" id="where" role="group" aria-label="Where they search"><button type="button" data-w="maps">Google Maps</button><button type="button" data-w="google">Google</button><button type="button" data-w="gpt">ChatGPT</button></div>
+      <p class="how" id="how"></p>
     </div>
-    <p class="left" id="left" aria-live="polite"></p>
+    <div class="screen" id="screen">
+      <p class="ask"><span id="ask"></span></p>
+      <div class="rows" id="rows" aria-hidden="true"><p class="row o" style="--a:0;--b:1">Another concrete company</p><p class="row o" style="--a:1;--b:2">Another concrete company</p><p class="row o" style="--a:2;--b:3">Another concrete company</p><p class="row me" style="--a:3.35;--b:0">Your Name Concrete</p></div>
+      <p class="answer" id="answer" hidden></p>
+      <div class="flip" role="group" aria-label="Before and after"><button type="button" data-s="0">Today</button><button type="button" data-s="1">The goal</button></div>
+    </div>
+    <p class="hint">An example, not a real search. Nobody can promise the first spot, so we show you where you stand every month.</p>
   </div>
 </section>
 
-<!--note--><section class="proof note-only" aria-labelledby="h-proof">
+<section class="area" id="area" aria-labelledby="h-area">
   <div class="wrap">
-    <h2 id="h-proof">Your trucks. Your pours. Your reviews.</h2>
-    <div class="wall"><p class="ch a">your real photos</p><p class="ch b">your Google reviews</p><p class="ch c">the towns you deliver to</p></div>
-    <p>This wall stays blank until it has your real work on it. We never make up a review.</p>
+    <div class="at"><h2 id="h-area">Cover the whole area, not just your town.</h2><p>Tap the town where your trucks sleep and pour your territory.</p></div>
+    <div class="map"><svg id="map" viewBox="0 0 540 500" role="img" aria-label="Map of towns in North Jersey and nearby New York"></svg></div>
+    <div class="ac">
+      <p class="out"><b id="count">0</b><span><i id="unit">towns covered</i><i id="of"></i></span></p>
+      <label><span>Your yard</span><select id="yard"></select></label>
+      <label><span>How far you deliver <b id="mi"></b></span><input id="miles" type="range" min="4" max="40" value="20"></label>
+      <p>Each town gets its own page on your site, so you can come up when people search there. You choose which towns get ads first.</p>
+    </div>
   </div>
-</section><!--/note-->
+</section>
 
-<section class="end" id="end" aria-labelledby="h-end">
-  <div class="wrap"><h2 id="h-end">Ready to pour?</h2><div class="acts"><a class="btn" href="tel:+12015550142"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.2.4 2.4.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.6.1.3 0 .7-.2 1z"/></svg>Call to order</a><a class="btn line" href="#plan">Work out my yards</a></div></div>
+<section class="leaks" aria-labelledby="h-leaks">
+  <div class="wrap"><h2 id="h-leaks">Orders you lose today, and how we go after them.</h2>
+    <ul id="leaks">
+      <li><p class="was"><span>They search for another company by name.</span></p><p>Your ad can show up on that same search.</p></li>
+      <li><p class="was"><span>They call at night and nobody picks up.</span></p><p>Your site takes the full order by text, at any hour.</p></li>
+      <li><p class="was"><span>They pick the one with more reviews.</span></p><p>Every customer gets a link to leave you one after the pour.</p></li>
+      <li><p class="was"><span>They’d rather order in Spanish.</span></p><p>They order in Spanish. You get it in English.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="land" aria-labelledby="h-land">
+  <div class="wrap">
+    <div><h2 id="h-land">The order lands on your phone.</h2><p>Customers work out their yards on your site and text you everything: size, town, day and whether the truck fits.</p><div class="acts"><a class="btn" href="site/#plan">Try the order planner</a><a class="btn line" href="site/">See the whole website</a></div></div>
+    <div class="phone" id="phone" lang="en"><p>Hi, I need about 2 3/4 yards of concrete for a patio in Clifton on Friday. It's 16 x 12 ft, 4 in thick.</p><p>Hi, I need about 7 1/2 yards for a driveway in Wayne. The truck can back up to it.</p><p>Hi, I need 1 yard for deck posts in Montclair. The truck can't reach the spot.</p></div>
+    <p class="hint">Example orders.</p>
+  </div>
 </section>
 </main>
 
-<!--note--><section class="offer note-only" id="offer" aria-labelledby="h-offer">
-  <div class="wrap"><h2 id="h-offer">Want this with your name on it?</h2><div><p>We set it up with your logo, photos, prices and phone number, in English and Spanish. We take one concrete company per area, and the first one to sign gets it.</p><p><b>Reply to the message that brought you here.</b></p></div></div>
-</section><!--/note-->
-<footer><div class="wrap"><p>Your Name Concrete, 201-555-0142</p><p>Concept by <a href="https://revupagencygroup.com/" rel="noopener">Rev Up Agency Group</a></p></div></footer>
-
-<a class="pill" id="pill" href="#send"><b id="pnum"></b><span>Text my order</span></a>
-<script>window.T={"yards": "cubic yards", "yard": "cubic yard", "yd": "yd", "one": "Fits on one truck", "loads": "About # truckloads", "big": "That’s a big one. Call and we’ll plan it with you.", "fill": "Put in every size to see your yards", "copied": "Copied", "nocopy": "Couldn’t copy. Press and hold the text instead.", "copy": "Copy the text", "notes_off": "Hide notes", "notes_on": "Show notes", "square": "1 square = # ft", "ft": "ft", "in": "in", "left": "# to go", "ready": "You’re ready. Call to book it.", "patio": "Patio", "driveway": "Driveway", "walkway": "Walkway", "garage": "Garage floor", "shed": "Shed base", "footing": "Footing", "tub": "Hot tub pad", "posts": "Deck posts", "es": false, "tel": "+12015550142", "truck": 10, "stamp": ["YOUR NAME", "HERE"], "small": "CONCRETE, NEW JERSEY", "img": "img/"}</script>
-<script src="app.js?v=f03cd9b8" defer></script>
+<section class="offer" id="offer" aria-labelledby="h-offer">
+  <div class="wrap">
+    <div><h2 id="h-offer">One concrete company per area.</h2><p>We won’t do this for you and for your competitor. The first one to sign keeps the area.</p><p><b>Reply to the message that brought you here.</b></p></div>
+    <div><h3>What we do every month</h3><ul class="does"><li>Google Maps: your profile, photos, posts and reviews</li><li>Google: a page for each town and each kind of pour</li><li>Google Ads in the towns you want first</li><li>ChatGPT and other AI: your facts where they look</li><li>Your website and order planner, in English and Spanish</li><li>A report of your calls and orders, and where they came from</li></ul><p>Ads can bring calls in the first weeks. Maps, Google and ChatGPT take months and keep building.</p></div>
+  </div>
+</section>
+<footer><div class="wrap"><p>Concept page. Names and orders are examples.</p><p><a href="https://revupagencygroup.com/" rel="noopener">Rev Up Agency Group</a></p></div></footer>
+<a class="pill" id="pill" href="#offer"><span>Is my area open?</span></a>
+<script>window.T={"q_maps": "concrete delivery near Clifton", "q_google": "3 yards of concrete delivered Wayne NJ", "q_gpt": "Who can bring 2 yards of concrete to Montclair on Friday?", "h_maps": "Your profile, worked every week: photos, posts, towns, and reviews from real customers.", "h_google": "A page for each town and each kind of pour, plus ads in the towns you want first.", "h_gpt": "ChatGPT reads websites and directories. We put your towns, your yards and your small loads where it looks.", "a0": "You could call another concrete company. They deliver small loads in Montclair.", "a1": "Your Name Concrete delivers small loads in Montclair. You can text them your yards.", "of": "of the # on this map", "mi": "# miles", "river": "Hudson River", "es": false, "tel": "+12015550142", "truck": 10, "stamp": ["YOUR NAME", "HERE"], "small": "CONCRETE, NEW JERSEY", "img": "img/"}</script>
+<script src="slab.js?v=7846e581" defer></script><script src="pitch.js?v=e5cb6b4d" defer></script>
 </body>
 </html>
