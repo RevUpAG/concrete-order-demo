@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your Name Concrete: entrega de concreto en el área de Nueva York</title>
+<meta name="description" content="Calcula cuánto concreto necesitas y envíale el pedido completo a despacho.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#b4b7b1">
+<link rel="alternate" hreflang="en" href="../">
+<meta property="og:title" content="Calcula tus yardas. Pide por mensaje."><meta property="og:description" content="Calcula cuánto concreto necesitas y envíale el pedido completo a despacho."><meta property="og:type" content="website"><meta property="og:image" content="https://revupag.github.io/concrete-order-demo/ny/img/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../img/icon.png">
+<link rel="preload" href="../../fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../style.css?v=956bee35">
+<style>:root{--chalk:#1d4ed0;--chalk2:#1739a0}</style>
+</head>
+<body>
+<a class="skip" href="#plan">Ir a la calculadora</a>
+<!--note--><div class="bar"><p>Concepto de página de Rev Up Agency Group. Nombres y números son de ejemplo. <a href="../../es/">Ver el plan completo</a></p><button type="button" id="notes" aria-pressed="false">Ocultar notas</button></div><!--/note-->
+
+<header class="hero" id="top">
+  <canvas id="slab" aria-hidden="true"></canvas>
+  <div class="top">
+    <a class="brand" href="#top">Your Name Concrete</a>
+    <a class="lang" href="../" hreflang="en" lang="en">English</a>
+    <a class="tcall" href="tel:+19145550142" aria-label="Llamar 914-555-0142"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.2.4 2.4.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.6.1.3 0 .7-.2 1z"/></svg><span>914-555-0142</span></a>
+  </div>
+  <div class="lead">
+    <div class="say">
+      <h1>Calcula tus yardas. Pide por mensaje.</h1>
+      <p>Entregamos concreto en el área de Nueva York. Pon tus medidas y despacho recibe el pedido completo en un mensaje.</p>
+      <div class="acts"><a class="btn" href="#plan">Calcular mis yardas</a><a class="btn line" href="tel:+19145550142"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.2.4 2.4.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.6.1.3 0 .7-.2 1z"/></svg>Llama para pedir</a></div>
+    </div>
+    <div class="stamp" id="stamp"><!--note--><p class="note n1">aquí va tu nombre</p><!--/note--></div>
+  </div>
+</header>
+
+<main>
+<section class="jobs" aria-labelledby="h-jobs">
+  <div class="wrap"><h2 id="h-jobs">¿Para qué es el concreto?</h2><p>Todos están a la misma escala. Toca uno para empezar.</p></div>
+  <div class="strip" id="strip"><div class="track" id="track"></div></div>
+</section>
+
+<section class="plan" id="plan" aria-labelledby="h-plan">
+  <div class="wrap">
+    <div class="ph"><h2 id="h-plan">Planea tu pedido</h2><!--note--><p class="note n2">tu cliente hace las cuentas, no tú</p><!--/note--></div>
+    <form id="form" novalidate>
+      <div class="sheet">
+        <svg id="draw" viewBox="0 0 400 270" role="img" aria-label="Dibujo de tu pedido visto desde arriba"></svg>
+        <p class="sq" id="sq"></p>
+        <p class="out"><b id="num">0</b><span><i id="unit"></i><i id="load"></i></span></p>
+      </div>
+      <div class="ctl">
+        <fieldset><legend>Forma</legend>
+          <div class="seg">
+            <label><input type="radio" name="kind" value="slab" checked><span>Losa</span></label><label><input type="radio" name="kind" value="foot"><span>Zapata</span></label><label><input type="radio" name="kind" value="col"><span>Columnas</span></label><label><input type="radio" name="kind" value="yd"><span>Ya sé mis yardas</span></label>
+          </div>
+          <div class="dims" data-for="slab">
+            <label><span>Largo</span><input id="s0" inputmode="decimal" value="16" autocomplete="off"><i>pies</i></label><label><span>Ancho</span><input id="s1" inputmode="decimal" value="12" autocomplete="off"><i>pies</i></label><label><span>Espesor</span><input id="s2" inputmode="decimal" value="4" autocomplete="off"><i>pulg.</i></label>
+          </div>
+          <div class="dims" data-for="foot" hidden>
+            <label><span>Largo</span><input id="f0" inputmode="decimal" value="60" autocomplete="off"><i>pies</i></label><label><span>Ancho</span><input id="f1" inputmode="decimal" value="16" autocomplete="off"><i>pulg.</i></label><label><span>Profundidad</span><input id="f2" inputmode="decimal" value="10" autocomplete="off"><i>pulg.</i></label>
+          </div>
+          <div class="dims" data-for="col" hidden>
+            <label><span>Diámetro</span><input id="c0" inputmode="decimal" value="12" autocomplete="off"><i>pulg.</i></label><label><span>Alto</span><input id="c1" inputmode="decimal" value="4" autocomplete="off"><i>pies</i></label><label><span>Cuántas</span><input id="c2" inputmode="numeric" value="8" autocomplete="off"></label>
+          </div>
+          <div class="dims one" data-for="yd" hidden>
+            <div class="stepper"><button type="button" data-q="-1" aria-label="Un cuarto de yarda menos">−</button><input id="y0" inputmode="decimal" value="8" autocomplete="off" aria-label="Yardas cúbicas"><button type="button" data-q="1" aria-label="Un cuarto de yarda más">+</button></div>
+          </div>
+          <label class="tick" id="x-row"><input type="checkbox" id="extra" checked><span>Agregar 10% por derrames y suelo disparejo</span></label>
+        </fieldset>
+        <fieldset><legend>¿El camión llega hasta el sitio?</legend>
+          <div class="seg three">
+            <label><input type="radio" name="reach" value="yes" checked><span>Sí, puede llegar</span></label><label><input type="radio" name="reach" value="no"><span>No, hay que moverlo</span></label><label><input type="radio" name="reach" value="unsure"><span>No sé</span></label>
+          </div>
+        </fieldset>
+        <fieldset><legend>Dónde y cuándo <small>opcional</small></legend>
+          <div class="who"><label><span>Ciudad</span><input id="town" autocomplete="address-level2"></label><label><span>Día</span><input id="day" type="date"></label><label><span>Tu nombre</span><input id="who" autocomplete="given-name"></label></div>
+        </fieldset>
+      </div>
+      <div class="send" id="send">
+        <h3>Tu mensaje para despacho</h3>
+        <p class="bubble" id="msg"></p>
+        <p class="hint">Puedes editarlo antes de enviarlo. Va en inglés para que despacho lo lea rápido.</p>
+        <!--note--><p class="note n3">esto te llega al celular, listo para confirmar</p><!--/note-->
+        <div class="acts"><a class="btn" id="text" href="sms:+19145550142"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-5 4v-4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/></svg>Enviar mi pedido</a><a class="btn line" href="tel:+19145550142"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.2.4 2.4.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.6.1.3 0 .7-.2 1z"/></svg>Llama para pedir</a></div>
+        <p class="hint">Despacho te confirma el precio y la hora.</p>
+        <p class="hint desk">¿Estás en un computador? Cópialo y envíalo desde tu celular. <button type="button" id="copy">Copiar el mensaje</button></p>
+      </div>
+    </form>
+  </div>
+</section>
+
+<section class="ready" aria-labelledby="h-ready">
+  <div class="wrap">
+    <h2 id="h-ready">Antes de que llegue el camión</h2>
+    <div class="list" id="list">
+      <label><input type="checkbox"><span>Los moldes están puestos y firmes</span></label><label><input type="checkbox"><span>El suelo está compacto y nivelado</span></label><label><input type="checkbox"><span>El camión tiene por dónde entrar</span></label><label><input type="checkbox"><span>Hay quien lo riegue y lo empareje</span></label><label><input type="checkbox"><span>Tienes el permiso, si tu ciudad lo pide</span></label>
+    </div>
+    <p class="left" id="left" aria-live="polite"></p>
+  </div>
+</section>
+
+<!--note--><section class="proof note-only" aria-labelledby="h-proof">
+  <div class="wrap">
+    <h2 id="h-proof">Tus camiones. Tus trabajos. Tus reseñas.</h2>
+    <div class="wall"><p class="ch a">tus fotos reales</p><p class="ch b">tus reseñas de Google</p><p class="ch c">las ciudades donde entregas</p></div>
+    <p>Esta pared queda en blanco hasta tener tu trabajo real. Nunca inventamos una reseña.</p>
+  </div>
+</section><!--/note-->
+
+<section class="end" id="end" aria-labelledby="h-end">
+  <div class="wrap"><h2 id="h-end">¿Listo para pedir?</h2><div class="acts"><a class="btn" href="tel:+19145550142"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.2.4 2.4.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.6.1.3 0 .7-.2 1z"/></svg>Llama para pedir</a><a class="btn line" href="#plan">Calcular mis yardas</a></div></div>
+</section>
+</main>
+
+<!--note--><section class="offer note-only" id="offer" aria-labelledby="h-offer">
+  <div class="wrap"><h2 id="h-offer">¿Quieres esta página con tu nombre?</h2><div><p>La armamos con tu logo, fotos, precios y teléfono, en inglés y español. Trabajamos con una sola empresa de concreto por zona: la primera que firme se queda con ella.</p><p><b>Responde el mensaje que te trajo aquí.</b> <a href="../../es/">Ver cómo vamos por los pedidos</a></p></div></div>
+</section><!--/note-->
+<footer><div class="wrap"><p>Your Name Concrete, 914-555-0142</p><p>Concepto de <a href="https://revupagencygroup.com/" rel="noopener">Rev Up Agency Group</a></p></div></footer>
+
+<a class="pill" id="pill" href="#send"><b id="pnum"></b><span>Enviar mi pedido</span></a>
+<script>window.T={"yards": "yardas cúbicas", "yard": "yarda cúbica", "yd": "yd", "one": "Cabe en un camión", "loads": "Unas # cargas de camión", "big": "Es un trabajo grande. Llama y lo planeamos contigo.", "fill": "Pon todas las medidas para ver tus yardas", "copied": "Copiado", "nocopy": "No se pudo copiar. Mantén presionado el texto.", "copy": "Copiar el mensaje", "notes_off": "Ocultar notas", "notes_on": "Ver notas", "square": "1 cuadro = # pies", "ft": "pies", "in": "pulg.", "left": "Faltan #", "ready": "Todo listo. Llama para agendar.", "patio": "Patio", "driveway": "Entrada de carros", "walkway": "Acera", "garage": "Piso de garaje", "shed": "Base de cobertizo", "footing": "Zapata", "tub": "Base de jacuzzi", "posts": "Bases de deck", "es": true, "tel": "+19145550142", "truck": 10, "stamp": ["YOUR NAME", "HERE"], "small": "CONCRETE, NEW YORK", "img": "../../img/"}</script>
+<script src="../../slab.js?v=7846e581" defer></script><script src="../../app.js?v=c8f7708b" defer></script>
+</body>
+</html>

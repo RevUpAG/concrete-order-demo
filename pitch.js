@@ -19,12 +19,12 @@ $('#ask').textContent = T.q_maps; screen.dataset.w = 'maps'; $('#how').textConte
 seenIn(screen, v => { if (v && !seen && tour) show(screen.dataset.w); seen = v; }, { threshold: .4 });
 
 /* ---- The territory: real town positions, 10 units to a mile, concrete poured out from the yard ---- */
-const TOWNS = [['Paterson', 40.917, -74.172], ['Newark', 40.736, -74.172], ['Hackensack', 40.886, -74.044], ['Jersey City', 40.718, -74.043], ['Morristown', 40.797, -74.482], ['Elizabeth', 40.664, -74.211], ['New Brunswick', 40.486, -74.452], ['Yonkers', 40.931, -73.899], ['Mahwah', 41.089, -74.144], ['South Amboy', 40.478, -74.291], ['West Milford', 41.131, -74.367], ['Plainfield', 40.634, -74.407], ['Parsippany', 40.858, -74.426], ['Mount Vernon', 40.913, -73.837], ['Bridgewater', 40.594, -74.605], ['Sparta', 41.033, -74.639], ['Wayne', 40.947, -74.246], ['Clifton', 40.858, -74.164], ['Montclair', 40.826, -74.209], ['Dover', 40.884, -74.562], ['White Plains', 41.034, -73.763], ['Livingston', 40.796, -74.315], ['Fort Lee', 40.851, -73.97], ['Edison', 40.519, -74.412], ['Ridgewood', 40.979, -74.117], ['Nyack', 41.091, -73.918], ['Summit', 40.716, -74.365], ['Paramus', 40.945, -74.075], ['Woodbridge', 40.558, -74.285], ['Bernardsville', 40.719, -74.569], ['Bayonne', 40.669, -74.114], ['Passaic', 40.857, -74.129], ['Englewood', 40.893, -73.973], ['Teaneck', 40.898, -74.016], ['Fair Lawn', 40.94, -74.132], ['Hoboken', 40.744, -74.032], ['Bloomfield', 40.807, -74.185], ['West Orange', 40.799, -74.239], ['Pompton Lakes', 41.005, -74.291], ['Rockaway', 40.901, -74.514], ['Ringwood', 41.113, -74.245], ['Union', 40.698, -74.263], ['Linden', 40.622, -74.245], ['Westfield', 40.659, -74.347], ['Spring Valley', 41.113, -74.044]];
-const at = (la, lo) => [(lo + 74.76) * 523.5, (41.165 - la) * 690], map = $('#map'), sel = $('#yard'), range = $('#miles');
-const P = TOWNS.map(([n, la, lo]) => { const [x, y] = at(la, lo); return { n, x, y }; });
+const M = T.map;
+const at = (la, lo) => [(lo - M.left) * 523.5, (M.top - la) * 690], map = $('#map'), sel = $('#yard'), range = $('#miles');
+const P = M.towns.map(([n, la, lo]) => { const [x, y] = at(la, lo); return { n, x, y }; });
 sel.innerHTML = P.map((p, i) => [p.n, i]).sort((a, b) => a[0].localeCompare(b[0])).map(([n, i]) => `<option value="${i}">${n}</option>`).join('');
-const river = [[41.2, -73.95], [41.13, -73.905], [41.07, -73.88], [40.96, -73.905], [40.852, -73.953], [40.763, -74.01], [40.7, -74.025], [40.606, -74.045], [40.52, -74.03], [40.4, -73.99]].map(p => at(...p).map(v => v.toFixed(1)).join(' '));
-map.innerHTML = `<defs><pattern id="mix" width="300" height="300" patternUnits="userSpaceOnUse"><image href="${T.img}concrete.webp" width="300" height="300"/></pattern></defs><path id="pour" fill="url(#mix)"/><path class="river" d="M${river.join('L')}"/><g id="dots">${P.map(p => `<circle cx="${p.x}" cy="${p.y}" r="5"/>`).join('')}</g><g id="names"></g><path id="pin" d="M0 0C-15-17-19-25-19-34a19 19 0 0 1 38 0C19-25 15-17 0 0Z"/>`;
+const line = a => a.map(p => at(...p).map(v => v.toFixed(1)).join(' ')).join('L');
+map.innerHTML = `<defs><pattern id="mix" width="300" height="300" patternUnits="userSpaceOnUse"><image href="${T.img}concrete.webp" width="300" height="300"/></pattern></defs><path id="pour" fill="url(#mix)"/>${M.water.length ? `<path class="sound" d="M${line(M.water)}Z"/><path class="river thin" d="M${line(M.east)}"/>` : ''}<path class="river" d="M${line(M.river)}"/><g id="dots">${P.map(p => `<circle cx="${p.x}" cy="${p.y}" r="5"/>`).join('')}</g><g id="names"></g><path id="pin" d="M0 0C-15-17-19-25-19-34a19 19 0 0 1 38 0C19-25 15-17 0 0Z"/>`;
 let yard = 0, r = 20;
 const names = () => {   // label what fits: the yard first, then the bigger towns
   const px = map.clientWidth / 540 || 1, fs = Math.max(13 / px, 15), put = [[P[yard].x - 21, P[yard].y - 56, 42, 58]]; $('#names').style.fontSize = fs + 'px';
@@ -42,7 +42,7 @@ const paint = () => {
 };
 let play = !still, go = 0, mapIn = false;
 const pour = (to, then) => { const id = ++go, t0 = performance.now(), f = t => { if (id !== go) return; const k = Math.max(0, Math.min(1, (t - t0) / 2400)); r = 3 + (to - 3) * (1 - Math.pow(1 - k, 3)); paint(); k < 1 ? requestAnimationFrame(f) : then && setTimeout(() => id === go && then(), 2600); }; requestAnimationFrame(f); };
-const demo = n => { if (!play || !mapIn) return; yard = [0, 9, 4, 13][n % 4]; names(); pour(24, () => demo(n + 1)); };
+const demo = n => { if (!play || !mapIn) return; yard = P.findIndex(p => p.n === M.yards[n % 4]); names(); pour(24, () => demo(n + 1)); };
 const mine = i => { play = false; yard = i; const to = Math.max(12, r); names(); still ? (r = to, paint()) : pour(to); };
 sel.addEventListener('change', () => mine(+sel.value));
 range.addEventListener('input', () => { play = false; go++; r = +range.value; paint(); });
